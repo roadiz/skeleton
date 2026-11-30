@@ -2,6 +2,16 @@
 
 All notable changes to project will be documented in this file.
 
+## [2.7.11](https://github.com/roadiz/skeleton/compare/v2.7.10...v2.7.11) - 2026-11-30
+
+### Bug Fixes
+
+- **(infra)** update MariaDB, MySQL and Composer versions - ([98cd235](https://github.com/roadiz/skeleton/commit/98cd235f8ccc5ae08488aff4520007fe7d30affd)) - Ambroise Maupate
+
+### Features
+
+- **(security)** declare documents privacy role ([#19](https://github.com/roadiz/skeleton/issues/19)) - ([437c7ec](https://github.com/roadiz/skeleton/commit/437c7ecb6007741502a7986560ee9174c83590e6)) - Ambroise Maupate
+
 ## [2.7.10](https://github.com/roadiz/skeleton/compare/v2.7.9...v2.7.10) - 2026-11-19
 
 ### Bug Fixes
@@ -19,6 +29,12 @@ All notable changes to project will be documented in this file.
 ### Performance
 
 - **(api)** [**breaking**] prefetch common content walkers and drop document_folders group ([#15](https://github.com/roadiz/skeleton/issues/15)) - ([af37210](https://github.com/roadiz/skeleton/commit/af37210739f3fd5776c9cc45b69d8e5dd79e0327)) - Ambroise Maupate
+
+## [2.7.8](https://github.com/roadiz/skeleton/compare/v2.7.7...v2.7.8) - 2026-10-17
+
+### Features
+
+- upgrade Roadiz v2.7.51 with new enricher interface - ([e696aa6](https://github.com/roadiz/skeleton/commit/e696aa6afbaa82d8bac87decc5f146350e92ba06)) - Ambroise Maupate
 
 ## [2.7.7](https://github.com/roadiz/skeleton/compare/v2.7.6...v2.7.7) - 2026-09-15
 
