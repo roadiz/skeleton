@@ -17,7 +17,6 @@
 			file /app/public/index.php
 			watch /app/**/*.php
 			num 4
-			env APP_RUNTIME Runtime\FrankenPhpSymfony\Runtime
 		}
 	}
 }

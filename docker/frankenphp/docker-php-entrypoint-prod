@@ -28,4 +28,9 @@ fi
 
 #/app/bin/console lexik:jwt:generate-keypair --skip-if-exists
 
+# first arg is `-f` or `--some-option`
+if [ "${1#-}" != "$1" ]; then
+	set -- frankenphp run "$@"
+fi
+
 exec "$@"
