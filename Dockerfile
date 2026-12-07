@@ -120,7 +120,6 @@ ENV APP_ENV=prod
 ENV APP_RUNTIME_ENV=prod
 ENV APP_DEBUG=0
 # Only enable Worker mode in production
-ENV APP_RUNTIME=Runtime\\FrankenPhpSymfony\\Runtime
 ENV FRANKENPHP_CONFIG="worker /app/public/index.php"
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
@@ -141,8 +140,7 @@ RUN <<EOF
 composer install --no-cache --prefer-dist --no-dev --no-autoloader --no-scripts --no-progress
 EOF
 
-COPY --link --chown=${UID}:${GID} ./api .
-COPY --link --chown=${UID}:${GID} --from=encore-build /app/public/static ./public/static
+COPY --link --chown=${UID}:${GID} . .
 
 RUN <<EOF
 composer dump-autoload --classmap-authoritative --no-dev
@@ -150,7 +148,7 @@ bin/console cache:warmup --no-optional-warmers
 bin/console assets:install
 EOF
 
-HEALTHCHECK --start-period=30s --interval=1m --timeout=6s CMD bin/console monitor:health -q
+HEALTHCHECK --start-period=30s --start-interval=2s --interval=1m --timeout=6s CMD bin/console monitor:health -q
 
 VOLUME /app/config/jwt \
        /app/config/secrets \
@@ -311,7 +309,7 @@ bin/console cache:warmup --no-optional-warmers
 bin/console assets:install
 EOF
 
-HEALTHCHECK --start-period=30s --interval=1m --timeout=6s CMD bin/console monitor:health -q
+HEALTHCHECK --start-period=30s --start-interval=2s --interval=1m --timeout=6s CMD bin/console monitor:health -q
 
 VOLUME /app/config/jwt \
        /app/config/secrets \
